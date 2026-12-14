@@ -1,0 +1,233 @@
+# **Problem 3: Store Student Results using AWS Lambda and DynamoDB**
+
+We'll complete this experiment step by step using the AWS Management Console and Python Lambda, just like Problems 1 and 2.
+
+**Objective:** Create a DynamoDB table and use an AWS Lambda function to automatically calculate PASS/FAIL based on student marks and store the result.
+
+## **Experiment workflow**
+
+**Test Event**
+
+USN, Name, Marks
+
+**AWS Lambda (Python + boto3)**
+
+Calculate PASS or FAIL
+
+**Amazon DynamoDB**
+
+Store student records
+
+## **Resources we'll create**
+
+| Resource        | Name                    |
+| --------------- | ----------------------- |
+| DynamoDB table  | `Results`               |
+| Partition key   | `USN`                   |
+| Key type        | String                  |
+| Lambda function | `StudentResultFunction` |
+| Runtime         | Python 3.12             |
+| IAM role        | New execution role      |
+
+We'll continue using your previous AWS region: **Asia Pacific (Sydney) – ap-southeast-2**.
+
+## **Step 1: Create DynamoDB table**
+
+### **1.1 Open DynamoDB**
+
+1. Open [AWS DynamoDB Console](https://console.aws.amazon.com/dynamodbv2/?utm_source=chatgpt.com).
+2. Check that the region is **Asia Pacific (Sydney)**.
+3. Click **Tables** on the left.
+4. Click **Create table**.
+
+### **1.2 Enter table details**
+
+Fill in the following:
+
+**Table details**
+
+| Field         | Value     |
+| ------------- | --------- |
+| Table name    | `Results` |
+| Partition key | `USN`     |
+| Key type      | String    |
+| Sort key      | None      |
+
+**Table settings**
+
+Select **Default settings**.
+
+5. Scroll down.
+6. Click **Create table**.
+7. Wait until the table status becomes **Active**.
+
+[Perform medical transcription analysis in real-time with AWS AI services and Twilio Media Streams | Artificial Intelligence](https://images.openai.com/static-rsc-4/xw-LduzWPJbFelPdxHZJUTp2VSYumszUMq0XJPkmABWySQIKx2PWCC6O2cgpFJVa_ufwxrhg0qfVPF7D-esX-dTjRlz3g5D63nVrI033xYnPAB31lq6kFykKYtQIUvt4yRePyRHp5Yu-_PiQ6HVSLJ8ENsI_WN2LuZzFj1qncBk?purpose=inline)
+
+[aws.amazon.com](https://aws.amazon.com/blogs/machine-learning/perform-medical-transcription-analysis-in-real-time-with-amazon-transcribe-medical-and-amazon-comprehend-medical-with-twilio-media-streams/?utm_source=chatgpt.com)
+
+Expected result
+
+Your DynamoDB table should show:
+
+- Table name: Results
+- Partition key: USN (String)
+- Status: Active
+
+**Screenshot 1:** Capture the table details.
+
+### **Your turn**
+
+Create the `Results` table and tell me when its status shows **Active**.
+
+Next, we'll create the Python Lambda function, configure its execution role and connect it to DynamoDB. I'll provide the exact code to copy and paste.
+
+
+## **Step 2: Create AWS Lambda Function**
+
+Now we'll create a Python function that receives student details and calculates PASS or FAIL.
+
+### **2.1 Open AWS Lambda**
+
+1. Open [AWS Lambda Console](https://console.aws.amazon.com/lambda/?utm_source=chatgpt.com).
+2. Ensure region is **Asia Pacific (Sydney) – ap-southeast-2**.
+3. Click **Create function**.
+4. Select **Author from scratch**.
+
+[Streamlined multi-tenant application development with tenant isolation mode in AWS Lambda - Deven Goratela](https://images.openai.com/static-rsc-4/8L_Qa4rdyvQp4v-v6-qWnQbDMn7tv-LNcIqLn51AW9F9QC85__tba781Y4idqi_t8BQdqwuNMShBlmyMj633RDHsoXOlzTeVlrH-2QwQcYerz0K2KsGQrzrn5sK8wCUZTw92GQfOby52vzoDTR2rUm0DGrK82TU6gv3vEdtbsBQ?purpose=inline)
+
+[devengoratela.com](https://devengoratela.com/2025/11/streamlined-multi-tenant-application-development-with-tenant-isolation-mode-in-aws-lambda/?utm_source=chatgpt.com)
+
+### **2.2 Configure function**
+
+Enter the following:
+
+| Field          | Value                                           |
+| -------------- | ----------------------------------------------- |
+| Function name  | `StudentResultFunction`                         |
+| Runtime        | Python 3.12                                     |
+| Architecture   | x86_64                                          |
+| Execution role | Create a new role with basic Lambda permissions |
+
+Click **Create function**.
+
+[Automate replication of row-level security from AWS Lake Formation to Amazon QuickSight | AWS Big Data Blog](https://images.openai.com/static-rsc-4/Cc3ctkFAaShX1bDBdTDuAObIh1CYy77DRZt2Lc7TesrChhhLM5DQYuNfqMRlHA_X2lTCRItFdrFo-gvMnNRREVLvNK8BIJ3TZprqRk1XH8lgJckujwsgbN_aApDrM7VLEZud9g98OPcxEaUXmszPdpDSMJKwHS-8f5Y4Pqq7Q_Y?purpose=inline)
+
+[aws.amazon.com](https://aws.amazon.com/blogs/big-data/automate-replication-of-row-level-security-from-aws-lake-formation-to-amazon-quicksight/?utm_source=chatgpt.com)
+
+Wait until the function is created.
+
+### **2.3 Give Lambda permission to access DynamoDB**
+
+By default, Lambda can write CloudWatch logs, but it cannot write to your DynamoDB table yet.
+
+1. Open your Lambda function.
+2. Go to **Configuration → Permissions**.
+3. Under Execution role, click the role name.
+4. This opens IAM in another page.
+5. Click **Add permissions → Attach policies**.
+6. Search for:
+
+`AmazonDynamoDBFullAccess`
+
+7. Select it.
+8. Click **Add permissions**.
+
+[React Cloud Integration Amazon DynamoDB - KendoReact](https://images.openai.com/static-rsc-4/7_CI-e1F67LvQtvbskb2tvyoXcis_hTAgAYMvfpzgwqWHBtgzrTVnv3cC4kbm7gES-8Aee5loShLTNCUhrb77EQu6dxeouLnQul8rx3zrXrKlfxjQ7jA7w0j7aGc6SkPe5qRtVwBuJ7X_mQ7iTXr1fel7cn-owXoD0tMpK8LrZc?purpose=inline)
+
+[telerik.com](https://www.telerik.com/kendo-react-ui/components/cloud/amazon-dynamo-db?utm_source=chatgpt.com)
+
+Permission configured
+
+For this lab exercise, this managed policy is convenient. In production, permissions should be restricted to the specific `Results` table.
+
+## **Step 3: Write Python Lambda code**
+
+Return to your Lambda function.
+
+1. Open the **Code** tab.
+2. Find `lambda_function.py`.
+3. Delete the existing sample code.
+4. Paste this code:
+
+```
+import jsonimport boto3dynamodb = boto3.resource('dynamodb')table = dynamodb.Table('Results')def lambda_handler(event, context):    usn = event['USN']    name = event['Name']    marks = int(event['Marks'])    result = 'PASS' if marks >= 40 else 'FAIL'    table.put_item(Item={        'USN': usn,        'Name': name,        'Marks': marks,        'Result': result    })    return {        'USN': usn,        'Name': name,        'Marks': marks,        'Result': result    }
+```
+
+5. Click **Deploy**.
+6. Wait for the deployment confirmation.
+
+**Important:** The DynamoDB table and Lambda function must be in the same region.
+
+### **Your turn**
+
+Complete Step 2 and Step 3.
+
+Tell me when:
+
+- Lambda function is created.
+- DynamoDB permission is attached.
+- Python code is deployed.
+
+Then we'll create three test events with different marks, execute them and verify all three records in DynamoDB.
+
+
+
+### **Step 4: Test the Lambda function**
+
+1. In your Lambda function, click the **Test** tab.
+2. Click **Create new event**.
+3. Enter the event name: `Student1`.
+4. Replace the JSON with:
+
+```
+{
+  "USN": "1BG24CS181",
+  "Name": "Student One",
+  "Marks": 75
+}
+```
+
+5\. Click **Save**, then click **Test**.
+
+Expected result: PASS
+
+### **Step 5: Run two more test events**
+
+Repeat the same process with different USNs.
+
+**Event 2 – Student2**
+
+```
+{
+  "USN": "1BG24CS182",
+  "Name": "Student Two",
+  "Marks": 35
+}
+```
+
+Expected result: `FAIL`
+
+**Event 3 – Student3**
+
+```
+{
+  "USN": "1BG24CS183",
+  "Name": "Student Three",
+  "Marks": 40
+}
+```
+
+Expected result: `PASS`
+
+**Important:** Use three different USNs, otherwise DynamoDB will overwrite the previous record.
+
+### **Step 6: Verify records in DynamoDB**
+
+1. Open **DynamoDB**.
+2. Select the `Results` table.
+3. Click **Explore table items**.
+4. Click **Run** or refresh the items.
+
+You should see all three student records with their marks and results.
+
+**Do Step 4 first and send me a screenshot after running your first test.**
