@@ -1,0 +1,57 @@
+git --version
+git config --global user.name "Yadhunandan M"
+git config --global user.email "YOUR_EMAIL"
+git config --global init.defaultBranch main
+git config --global --list
+
+mkdir cia-git
+cd cia-git
+git init
+echo "My Git Version Control Experiment" > README.md
+git status
+git add README.md
+git commit -m "First commit"
+
+echo "Learning Git commands" >> README.md
+git add README.md
+git commit -m "Second commit"
+git log --oneline
+
+git remote add origin https://github.com/yadhunandanmanjunatha/cia-git.git
+git remote -v
+git push -u origin main
+
+cd ~
+git clone https://github.com/yadhunandanmanjunatha/cia-git.git cia-git-copy
+cd cia-git-copy
+echo "This is the cloned repository" > copy.txt
+git add copy.txt
+git commit -m "Commit from copied folder"
+git push
+
+cd ~/cia-git
+git fetch origin
+git log --oneline main..origin/main
+git pull origin main
+ls
+
+git checkout -b test
+echo "This is the test branch" > test.txt
+git add test.txt
+git commit -m "Add test file"
+git checkout main
+git branch
+ls
+
+git branch
+echo "Wrong content" >> README.md
+git add README.md
+git commit -m "Wrong commit"
+git reset --hard HEAD~1
+git log --oneline
+git branch -d test
+git branch
+
+git status
+git log --oneline
+git branch
