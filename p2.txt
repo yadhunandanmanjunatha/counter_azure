@@ -1,0 +1,32 @@
+//policy
+
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::cicd-1bg24cs180/*"
+    }
+  ]
+}
+
+
+
+
+//html
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department of Computer Science and Engineering</title>
+</head>
+<body>
+    <h1>BNM Institute of Technology</h1>
+    <h2>Department of Computer Science and Engineering</h2>
+    <p>Version 1</p>
+</body>
+</html>
