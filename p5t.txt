@@ -1,0 +1,243 @@
+# **Problem 5: Build and Run a Docker Image**
+
+These are the complete steps for your practical, following **Experiment 10 of your BNMIT manual**, using your Mac's Terminal instead of AWS CloudShell.
+
+**USN:** `1BG24CS180`
+
+All commands below are executed in the **Mac Terminal**, except opening the application in the browser.
+
+## **Step 1: Create the project folder**
+
+Open Mac Terminal and execute:
+
+```
+mkdir -p ~/hello-app && cd ~/hello-app
+```
+
+This creates the `hello-app` folder and enters it.
+
+## **Step 2: Create the Python application**
+
+Execute:
+
+```
+nano app.py
+```
+
+Paste the following code:
+
+```
+from http.server import BaseHTTPRequestHandler, HTTPServerclass Hello(BaseHTTPRequestHandler):    def do_GET(self):        body = "Hello from Docker - 1BG24CS180"        self.send_response(200)        self.send_header("Content-Type", "text/plain")        self.end_headers()        self.wfile.write(body.encode())if __name__ == "__main__":    print("Hello app listening on port 8080", flush=True)    HTTPServer(("0.0.0.0", 8080), Hello).serve_forever()
+```
+
+Save the file in Nano:
+
+1. Press `Ctrl + O`.
+2. Press `Enter`.
+3. Press `Ctrl + X`.
+
+## **Step 3: Create the Dockerfile**
+
+Execute:
+
+```
+nano Dockerfile
+```
+
+Paste:
+
+```
+# Base image with Python pre-installed
+FROM python:3.12-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy application code into image
+COPY app.py .
+
+# Expose application port
+EXPOSE 8080
+
+# Run application
+CMD ["python", "app.py"]
+```
+
+Save using `Ctrl + O`, `Enter`, and `Ctrl + X`.
+
+## **Step 4: Create the .dockerignore file**
+
+Execute:
+
+```
+nano .dockerignore
+```
+
+Paste:
+
+```
+__pycache__/
+*.pyc
+.git
+```
+
+Save using `Ctrl + O`, `Enter`, and `Ctrl + X`.
+
+Verify the files:
+
+```
+ls -a
+```
+
+You should see:
+
+```
+.dockerignore
+Dockerfile
+app.py
+```
+
+## **Step 5: Build the Docker image**
+
+Execute:
+
+```
+docker build -t hello-1bg24cs180:1.0 .
+```
+
+Explanation:
+
+- `docker build` – builds the image.
+- `-t` – assigns a name and tag.
+- `hello-1bg24cs180:1.0` – image name and version.
+- `.` – builds from the current directory.
+
+Wait until the build completes.
+
+Expected output includes:
+
+```
+Successfully tagged hello-1bg24cs180:1.0
+```
+
+## **Step 6: List the Docker image**
+
+Execute:
+
+```
+docker images hello-1bg24cs180
+```
+
+Expected output:
+
+```
+REPOSITORY          TAG
+hello-1bg24cs180    1.0
+```
+
+This confirms that the image was created.
+
+## **Step 7: Run the container**
+
+Execute:
+
+```
+docker run -d --name hello -p 8080:8080 hello-1bg24cs180:1.0
+```
+
+Explanation:
+
+| Command        | Meaning                                    |
+| -------------- | ------------------------------------------ |
+| `-d`           | Runs in background                         |
+| `--name hello` | Names the container                        |
+| `-p 8080:8080` | Maps host port 8080 to container port 8080 |
+
+## **Step 8: Verify the running container**
+
+Execute:
+
+```
+docker ps
+```
+
+Expected output should show:
+
+```
+IMAGE                     STATUS       PORTS
+hello-1bg24cs180:1.0      Up           8080->8080/tcp
+```
+
+The container name should be `hello`.
+
+## **Step 9: Test the application in a browser**
+
+Open Chrome or Safari.
+
+Enter:
+
+## [**http://localhost:8080**](http://localhost:8080?utm_source=chatgpt.com)
+
+&#x20; Open application
+
+Expected browser output:
+
+```
+Hello from Docker - 1BG24CS180
+```
+
+This confirms that the application is running inside the Docker container.
+
+## **Step 10: Show all Docker images**
+
+Return to Terminal and execute:
+
+```
+docker images
+```
+
+This displays all available Docker images.
+
+## **Step 11: Show running containers**
+
+Execute:
+
+```
+docker ps
+```
+
+This displays all running containers.
+
+## **Step 12: Stop the container**
+
+Execute:
+
+```
+docker stop hello
+```
+
+This stops the running container.
+
+## **Step 13: Remove the container**
+
+Execute:
+
+```
+docker rm hello
+```
+
+Verify removal:
+
+```
+docker ps -a
+```
+
+The container named `hello` should no longer appear. The Docker image will remain available.
+
+## **Final result**
+
+Successfully created a Python web application, built a Docker image named `hello-1bg24cs180:1.0`, ran the container on port 8080, tested it in a browser, displayed Docker images and containers, and stopped and removed the container.
+
+**Important:** Your manual's Experiment 10 also includes Docker logs, image history and Docker Hub upload. Those are not required by the Problem 5 question, so they are excluded here.&#x20;
+
+Experiment 9 and 10 (2).docx
